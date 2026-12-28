@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 本工程独立配色（青蓝系） -->
+    <color name="bg">#FFF2F6F7</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="accent">#FF0E7490</color>
+    <color name="text_primary">#FF141D22</color>
+    <color name="text_secondary">#FF55636B</color>
+    <color name="divider">#FFDDE7EA</color>
+    <color name="warn">#FFB3261E</color>
+    <color name="icon_bg">#FF0E7490</color>
+    <!-- 应用列表行的水波纹颜色（青蓝主色的低透明度） -->
+    <color name="ripple">#1F0E7490</color>
+    <!-- 「实验性」标签的浅红底色（文字用 warn 红） -->
+    <color name="experimental_bg">#FFFCE8E6</color>
+</resources>

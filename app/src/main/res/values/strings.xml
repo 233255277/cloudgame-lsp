@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用名 / 模块名（LSPosed 模块列表、桌面图标、设置页标题都取这里） -->
+    <!-- 2026-12-27：应用名由「云游戏 LSP 增强」改为「云游戏优化模块」（“LSP” 可能成为屏蔽词）；包名/工程名/prefs 不变 -->
+    <string name="app_name">云游戏优化模块</string>
+    <!-- xposeddescription（模块简介；不在应用描述里出现 LSP/LSPosed 字样） -->
+    <string name="app_desc">云游戏优化模块：云游戏客户端（云·原神 / 云·星穹铁道 / 云·绝区零 / 云·终末地）移除移动网络提示、极速启动、移除网络检测 / 性能提示 / 强制更新、后台保活并 5 分钟无操作断开、画质增强保持与显示；云·绝区零恢复排队通道选择；米游社内允许打开官方云游戏链接。每个应用独立设置开关，本机自用，不收集账号凭据。</string>
+
+    <!-- 设置页首页：选择对应的应用（标题居中；下面 5 行：图标 + 应用名 + 右箭头，行间分隔线） -->
+    <string name="settings_pick_title">选择对应的应用</string>
+    <string name="settings_app_open_desc">打开 %1$s 的设置</string>
+    <string name="settings_app_not_installed">未安装</string>
+    <string name="settings_app_row_subtitle">%1$s · %2$d 项开关</string>
+    <string name="settings_back_to_apps">‹ 选择应用</string>
+    <string name="settings_back_to_apps_bottom">返回选择应用</string>
+
+    <!-- 总开关（模块级全局，首页展示） -->
+    <string name="settings_master_title">启用模块（总开关）</string>
+    <string name="settings_master_desc">开启后按各应用页的开关生效；关闭时所有 Hook 直接放行，5 个应用恢复原生行为，各应用页的开关置灰但保留各自保存值；默认关闭。</string>
+
+    <!-- 应用开关页 -->
+    <string name="settings_scope_current_group">以下开关仅对「%1$s」生效</string>
+    <string name="settings_scope_master_off">总开关已关闭：以下开关置灰；请返回首页开启总开关后再修改。</string>
+
+    <!-- 应用名（未安装应用时的兜底名称；已安装时优先显示系统应用名） -->
+    <string name="scope_label_ys">云原神</string>
+    <string name="scope_label_hkrpg">云崩铁</string>
+    <string name="scope_label_nap">云绝区零</string>
+    <string name="scope_label_endfield">云终末地</string>
+    <string name="scope_label_miyoushe">米游社</string>
+
+    <!-- 应用页头部只保留：图标 + 名称 + 包名 · N 项开关（不再显示“实现：…”说明） -->
+
+    <!-- 功能开关文案（每个应用单独保存；只显示在该应用的开关页） -->
+    <!-- 实验性标签（标在部分功能标题右侧；具体哪些见 SettingsActivity.isExperimentalFeature） -->
+    <string name="settings_experimental_tag">实验性</string>
+
+    <!-- 1) mobile_network_toast（无描述行） -->
+    <string name="settings_feature_mobile_network_toast_title">移除移动网络提示</string>
+
+    <!-- 2) instant_launch -->
+    <string name="settings_feature_instant_launch_title">极速启动</string>
+    <string name="settings_feature_instant_launch_desc">模仿绝区零畅玩卡的极速启动特权，打开 APP 后立即开始云游戏。</string>
+
+    <!-- 3) remove_network_check -->
+    <string name="settings_feature_remove_network_check_title">移除网络检测</string>
+    <string name="settings_feature_remove_network_check_desc">跳过启动时的网络检测与弱网门槛。</string>
+
+    <!-- 4) remove_perf_warnings -->
+    <string name="settings_feature_remove_perf_warnings_title">移除性能与网络警告</string>
+    <string name="settings_feature_remove_perf_warnings_desc">移除设备性能不足、网络状态不佳等提示 / 拦截。</string>
+
+    <!-- 5) remove_force_update（标题旁带「实验性」标签） -->
+    <string name="settings_feature_remove_force_update_title">移除强制更新</string>
+    <string name="settings_feature_remove_force_update_desc">强制更新不再弹窗、直接继续；可选更新保留。</string>
+
+    <!-- 6) background_keepalive（标题旁带「实验性」标签） -->
+    <string name="settings_feature_background_keepalive_title">后台保活并 5 分钟无操作断开</string>
+    <string name="settings_feature_background_keepalive_desc">切后台保持连接，5 分钟无操作后走正常退出。</string>
+
+    <!-- 7) video_enhance_keep（标题旁带「实验性」标签） -->
+    <string name="settings_feature_video_enhance_keep_title">卡顿时保持画质增强</string>
+    <string name="settings_feature_video_enhance_keep_desc">卡顿时不自动关闭画质增强。</string>
+
+    <!-- 8) video_enhance_show（标题旁带「实验性」标签） -->
+    <string name="settings_feature_video_enhance_show_title">强制显示画质增强开关</string>
+    <string name="settings_feature_video_enhance_show_desc">强制显示画质增强开关。</string>
+
+    <!-- 9) zzz_queue_choice（仅云·绝区零） -->
+    <string name="settings_feature_zzz_queue_choice_title">恢复云·绝区零排队通道选择</string>
+    <string name="settings_feature_zzz_queue_choice_desc">开通畅玩卡后仍显示并可选移动端画质 / 其它排队通道。</string>
+
+    <!-- 10) miyoushe_allow_cloud_links（仅米游社） -->
+    <string name="settings_feature_miyoushe_allow_cloud_links_title">允许米游社打开云游戏链接</string>
+    <string name="settings_feature_miyoushe_allow_cloud_links_desc">修改米游社内置 WebView 的 UA 信息。</string>
+
+    <!-- 首页：使用说明 -->
+    <string name="settings_usage_title">使用说明</string>
+    <string name="settings_usage_text">1. 安装本 APK 后，在 LSPosed 中启用「云游戏优化模块」，作用域勾选云·原神、云·星穹铁道、云·绝区零、云·终末地、米游社（推荐 5 个全选；也可只勾选需要的应用）。\n2. 打开一次本 App：首次打开会立即写入 enabled 与 33 个作用域开关的默认值（均为关闭）并落盘，之后 Hook 才能读到已保存值（不打开则按默认全部关闭处理）。\n3. 默认全部关闭：总开关与全部功能开关初始均为关；先在首页开启「启用模块（总开关）」，再进入应用页按需开启功能。每个应用的开关单独保存、互不影响，修改即时写入。\n4. 强行停止已勾选的应用后重新打开（不需要重启手机）；修改开关后重新进入对应应用 / 页面生效。\n5. 总开关在首页；关闭时各应用开关置灰并保留保存值，目标应用恢复原生行为。\n6. 本模块不读取、不保存任何账号、密码、验证码或登录凭据，也不申请网络权限。</string>
+
+    <!-- 首页：「配置读取说明」卡片已按用户要求移除（技术细节保留在 README） -->
+
+    <!-- 首页：New XSharedPreferences 未生效时的警告（红色） -->
+    <string name="settings_no_xsp_warning">未检测到 LSPosed 的 New XSharedPreferences（MODE_WORLD_READABLE 被拒绝）。当前配置会写入模块私有目录，目标应用进程可能读不到。请先在 LSPosed 中启用本模块并勾选作用域，再回来设置；如已启用，请重启目标应用与本 App。</string>
+</resources>

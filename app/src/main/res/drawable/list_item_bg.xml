@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首页应用列表行：无卡片背景，仅水波纹点击反馈（行间用 1dp 分隔线） -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple" />

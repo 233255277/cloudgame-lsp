@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 11+ 包可见性：允许设置页首页读取 5 个目标应用的图标与名称。
+         未安装的应用仍可显示（使用模块内置兜底图标 + 字符串名称，并标注“未安装”）。
+         只用于展示，不改变 Xposed 作用域（作用域仍由 xposedscope / LSPosed 勾选决定）。 -->
+    <queries>
+        <package android:name="com.miHoYo.cloudgames.ys" />
+        <package android:name="com.miHoYo.cloudgames.hkrpg" />
+        <package android:name="com.miHoYo.cloudgames.Nap" />
+        <package android:name="com.hypergryph.cloud.endfield" />
+        <package android:name="com.mihoyo.hyperion" />
+    </queries>
+
+    <!-- 模块自身是一个普通可安装 App：提供设置页并写自己的 SharedPreferences。
+         xposedmodule / xposeddescription / xposedminversion / xposedscope / xposedsharedprefs
+         由 legacy 源集的 AndroidManifest.xml 合并进来。 -->
+    <application
+        android:allowBackup="false"
+        android:description="@string/app_desc"
+        android:hasCode="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CGLsp">
+
+        <!-- 设置页：从桌面 / LSPosed 模块页启动；原生控件，无 AndroidX 依赖 -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 只读配置桥：把模块 App 的 SharedPreferences 暴露给运行在 5 个作用域包里的 Hook。
+             仅暴露非敏感的开关配置，无写接口；正常路径以 LSPosed New XSharedPreferences 为准，
+             本 Provider 只是读不到时的兜底（受 Android 11+ 包可见性影响）。 -->
+        <provider
+            android:name=".PrefsProvider"
+            android:authorities="com.dsh.cloudgame.lsp.prefs"
+            android:exported="true"
+            android:grantUriPermissions="false"
+            android:label="@string/app_name" />
+    </application>
+
+</manifest>

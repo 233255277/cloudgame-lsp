@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 云朵 + 播放键图标（云游戏）；纯矢量，无二进制资源，与其他工程的图标不同 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 云朵 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32,68 C32,59 39,52 48,52 C50,41 59,34 70,34 C82,34 91,43 91,55 C91,56 91,58 90,59 C96,61 100,66 100,73 C100,81 93,87 85,87 L42,87 C35,87 30,82 30,76 C30,72 30,70 32,68 Z" />
+    <!-- 播放键（用图标底色镂空效果） -->
+    <path
+        android:fillColor="@color/icon_bg"
+        android:pathData="M53,53 L53,75 L73,64 Z" />
+</vector>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 作用域固定为 4 个云游戏客户端 + 米游社；LSPosed 读取后只对这 5 个包生效。
+         修改时必须同步：ModuleInfo.Scope、scripts/verify-apk.sh 的 EXPECTED_SCOPES、README 与
+         strings.xml 的 settings_scope_text。 -->
+    <string-array name="xposed_scope">
+        <item>com.miHoYo.cloudgames.ys</item>
+        <item>com.miHoYo.cloudgames.hkrpg</item>
+        <item>com.miHoYo.cloudgames.Nap</item>
+        <item>com.hypergryph.cloud.endfield</item>
+        <item>com.mihoyo.hyperion</item>
+    </string-array>
+</resources>

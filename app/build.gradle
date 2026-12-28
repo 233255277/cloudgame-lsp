@@ -1,0 +1,93 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Public source: signing key/password are NOT included.
+// If keystore.properties + the referenced keystore exist, use them for release signing;
+// otherwise fall back to Android debug signing so the project builds out of the box.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+def hasReleaseKeystore = false
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+    def releaseStore = keystoreProps.getProperty('storeFile')
+    hasReleaseKeystore = releaseStore != null             && rootProject.file(releaseStore).exists()             && keystoreProps.getProperty('storePassword') != null             && keystoreProps.getProperty('keyAlias') != null             && keystoreProps.getProperty('keyPassword') != null
+}
+
+// 版本号默认取自根工程 gradle.properties，可用 -PmodVersionCode/-PmodVersionName 覆盖
+def modVersionCode = (project.findProperty('modVersionCode') ?: '1').toString().toInteger()
+def modVersionName = (project.findProperty('modVersionName') ?: '1.0.0').toString()
+
+android {
+    namespace 'com.dsh.cloudgame.lsp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.dsh.cloudgame.lsp'
+        minSdk 26
+        targetSdk 35
+        versionCode modVersionCode
+        versionName modVersionName
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseKeystore) {
+                storeFile rootProject.file(keystoreProps.getProperty('storeFile'))
+                storePassword keystoreProps.getProperty('storePassword')
+                keyAlias keystoreProps.getProperty('keyAlias')
+                keyPassword keystoreProps.getProperty('keyPassword')
+            }
+        }
+    }
+
+    // 当前只保留 legacy（传统 Xposed API 82 jar + LSPosed New XSharedPreferences），
+    // 单 flavor 便于区分产物名，也为后续（如要加 modern/libxposed）留位置。
+    // 产物: app/build/outputs/apk/legacy/release/app-legacy-release.apk
+    flavorDimensions += 'xposedApi'
+    productFlavors {
+        legacy {
+            dimension 'xposedApi'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding 'UTF-8'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+// 源码含中文标签/注释，强制所有 javac 以 UTF-8 读取
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// XposedBridge / XposedHelpers 等仅编译期使用；模块 App 进程不加载 legacy 源集。
+dependencies {
+    // Xposed 框架 API 仅编译期使用（compileOnly），绝不能打进 APK：
+    // 运行时由 LSPosed 注入。app/libs/xposed-api-82.jar 由 scripts/bootstrap.sh 从参考工程复制。
+    legacyCompileOnly files('libs/xposed-api-82.jar')
+}
