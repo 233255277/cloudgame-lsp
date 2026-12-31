@@ -28,7 +28,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
 /**
  * 云·终末地（com.hypergryph.cloud.endfield）业务 Hook 安装入口（按 App 分组）。
  *
- * 依据 内部研究记录（未随仓库分发） 的逆向结论实现以下终末地原生 Hook：
+ * 依据 re-cloud/FINDINGS-endfield.md 的逆向结论实现以下终末地原生 Hook：
  *   - mobile_network_toast：NetworkUtils.getNetworkState() 的 MOBILE 改为“仅 Toast + 放行”；
  *   - instant_launch：HomeActivity 自动点“开始游戏（R.id.start_game）”；Splash WaitStage 自动继续；
  *     跳过排队通道选择弹窗、强制使用推荐节点；
@@ -110,7 +110,7 @@ final class EndfieldHooks {
 
         ModulePrefs.Snapshot prefs = TargetPrefs.load();
         if (prefs.isEmpty()) {
-            ModuleLog.i(PREFIX + "未读到已保存配置，使用默认值（全部开启）");
+            ModuleLog.i(PREFIX + "未读到已保存配置，使用默认值（全部关闭）");
         }
         // 用 HookUtil.feature(...) 读“当前作用域”的开关（module-dev 已改为按包名 scoped key，
         // 且对终末地不适用的 video_enhance_show 会自动返回 false）；仅用于启动日志展示。
@@ -123,6 +123,7 @@ final class EndfieldHooks {
                 + ", removePerfWarnings=" + HookUtil.feature(ModuleInfo.KEY_REMOVE_PERF_WARNINGS)
                 + ", removeForceUpdate=" + HookUtil.feature(ModuleInfo.KEY_REMOVE_FORCE_UPDATE)
                 + ", backgroundKeepalive=" + HookUtil.feature(ModuleInfo.KEY_BACKGROUND_KEEPALIVE)
+                + ", removeIdleDisconnect=" + HookUtil.feature(ModuleInfo.KEY_REMOVE_IDLE_DISCONNECT)
                 + ", videoEnhanceKeep=" + HookUtil.feature(ModuleInfo.KEY_VIDEO_ENHANCE_KEEP));
 
         // 即使总开关当前关闭也安装 Hook：回调里会检查总开关并直接放行。
@@ -166,6 +167,12 @@ final class EndfieldHooks {
             @Override
             public void run() {
                 installVideoEnhanceKeep(classLoader);
+            }
+        });
+        HookUtil.safeRun("移除 5 分钟无操作断开", new Runnable() {
+            @Override
+            public void run() {
+                IdleDisconnectHooks.install(classLoader, packageName);
             }
         });
         // video_enhance_show：按产品要求不适用于终末地（设置页仅保留到“卡顿时保持画质增强”），不再安装 Hook。

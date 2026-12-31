@@ -63,6 +63,9 @@ public final class SettingsActivity extends Activity {
         if (savedInstanceState != null) {
             mCurrentScope = savedInstanceState.getString(STATE_SCOPE);
         }
+        if (BuildConfig.LINKS_ONLY && !ModuleInfo.MIYOUSHE_PACKAGE.equals(mCurrentScope)) {
+            mCurrentScope = null;
+        }
         if (mCurrentScope != null) {
             showScopePage(mCurrentScope);
         } else {
@@ -157,9 +160,11 @@ public final class SettingsActivity extends Activity {
         title.setPadding(0, dp(10), 0, dp(18));
         mContent.addView(title);
 
-        for (int i = 0; i < ModuleInfo.SCOPE_PACKAGES.length; i++) {
-            mContent.addView(buildAppRow(ModuleInfo.SCOPE_PACKAGES[i]));
-            if (i < ModuleInfo.SCOPE_PACKAGES.length - 1) {
+        String[] scopes = BuildConfig.LINKS_ONLY
+                ? new String[]{ModuleInfo.MIYOUSHE_PACKAGE} : ModuleInfo.SCOPE_PACKAGES;
+        for (int i = 0; i < scopes.length; i++) {
+            mContent.addView(buildAppRow(scopes[i]));
+            if (i < scopes.length - 1) {
                 View divider = new View(this);
                 divider.setBackgroundColor(getColor(R.color.divider));
                 mContent.addView(divider, new LinearLayout.LayoutParams(
@@ -549,6 +554,7 @@ public final class SettingsActivity extends Activity {
     private boolean isExperimentalFeature(String key) {
         return ModuleInfo.KEY_REMOVE_FORCE_UPDATE.equals(key)
                 || ModuleInfo.KEY_BACKGROUND_KEEPALIVE.equals(key)
+                || ModuleInfo.KEY_REMOVE_IDLE_DISCONNECT.equals(key)
                 || ModuleInfo.KEY_VIDEO_ENHANCE_KEEP.equals(key)
                 || ModuleInfo.KEY_VIDEO_ENHANCE_SHOW.equals(key)
                 || ModuleInfo.KEY_ZZZ_QUEUE_CHOICE.equals(key);
@@ -617,6 +623,9 @@ public final class SettingsActivity extends Activity {
         if (ModuleInfo.KEY_BACKGROUND_KEEPALIVE.equals(key)) {
             return R.string.settings_feature_background_keepalive_title;
         }
+        if (ModuleInfo.KEY_REMOVE_IDLE_DISCONNECT.equals(key)) {
+            return R.string.settings_feature_remove_idle_disconnect_title;
+        }
         if (ModuleInfo.KEY_VIDEO_ENHANCE_KEEP.equals(key)) {
             return R.string.settings_feature_video_enhance_keep_title;
         }
@@ -651,6 +660,9 @@ public final class SettingsActivity extends Activity {
         }
         if (ModuleInfo.KEY_BACKGROUND_KEEPALIVE.equals(key)) {
             return R.string.settings_feature_background_keepalive_desc;
+        }
+        if (ModuleInfo.KEY_REMOVE_IDLE_DISCONNECT.equals(key)) {
+            return R.string.settings_feature_remove_idle_disconnect_desc;
         }
         if (ModuleInfo.KEY_VIDEO_ENHANCE_KEEP.equals(key)) {
             return R.string.settings_feature_video_enhance_keep_desc;

@@ -17,6 +17,20 @@ if (keystorePropsFile.exists()) {
 // 版本号默认取自根工程 gradle.properties，可用 -PmodVersionCode/-PmodVersionName 覆盖
 def modVersionCode = (project.findProperty('modVersionCode') ?: '1').toString().toInteger()
 def modVersionName = (project.findProperty('modVersionName') ?: '1.0.0').toString()
+def linksOnly = project.hasProperty('linksOnly')
+if (linksOnly) {
+    layout.buildDirectory.set(layout.projectDirectory.dir('build/linksOnly'))
+    // AGP 收集 sourceSets 时可能忽略 java.include。只把明确列出的共享源文件送入编译目录。
+    def shared = layout.buildDirectory.dir('generated/linksJava')
+    def stageLinks = tasks.register('stageLinksJava', Sync) {
+        from('src/legacy/java/com/dsh/cloudgame/lsp') {
+            include 'CloudLinkGuard.java', 'MiyousheHooks.java', 'HookUtil.java', 'TargetPrefs.java'
+            into 'com/dsh/cloudgame/lsp'
+        }
+        into shared
+    }
+    tasks.named('preBuild').configure { dependsOn stageLinks }
+}
 
 android {
     namespace 'com.dsh.cloudgame.lsp'
@@ -50,6 +64,14 @@ android {
             dimension 'xposedApi'
         }
     }
+
+    // 仅米游社链接回归包：只编译防重入所需类，使用独立输出目录，避免覆盖完整构建。
+    if (linksOnly) {
+        sourceSets.legacy.java.setSrcDirs(['src/linksOnly/java', layout.buildDirectory.dir('generated/linksJava')])
+        sourceSets.legacy.assets.setSrcDirs(['src/linksOnly/assets'])
+        sourceSets.legacy.res.setSrcDirs(['src/linksOnly/res'])
+    }
+    defaultConfig.buildConfigField 'boolean', 'LINKS_ONLY', linksOnly.toString()
 
     buildTypes {
         release {

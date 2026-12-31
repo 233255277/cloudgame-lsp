@@ -54,7 +54,7 @@ public final class ModuleInfo {
     /** 配置 key：模块总开关（boolean，默认 false = 关闭；用户需在首页开启）。 */
     public static final String KEY_ENABLED = "enabled";
 
-    // ---- 10 个功能开关（全部默认 false = 关闭：用户按需在对应应用页开启；每个独立） ----
+    // ---- 11 个功能开关（全部默认 false = 关闭：用户按需在对应应用页开启；每个独立） ----
 
     /** 启动时移动网络检测改为仅 Toast（原生为弹窗阻塞）；云游戏客户端 4 包。 */
     public static final String KEY_MOBILE_NETWORK_TOAST = "mobile_network_toast";
@@ -73,6 +73,9 @@ public final class ModuleInfo {
 
     /** 后台保活并 5 分钟无操作断开：切后台不因网络超时断开；云游戏客户端 4 包。 */
     public static final String KEY_BACKGROUND_KEEPALIVE = "background_keepalive";
+
+    /** 移除 5 分钟无操作自动断开（实验性）：拦截云游戏客户端长时间未操作后的自动断开；云游戏客户端 4 包。 */
+    public static final String KEY_REMOVE_IDLE_DISCONNECT = "remove_idle_disconnect";
 
     /** 卡顿时保持画质增强，不自动关闭；云游戏客户端 4 包。 */
     public static final String KEY_VIDEO_ENHANCE_KEEP = "video_enhance_keep";
@@ -94,6 +97,7 @@ public final class ModuleInfo {
             KEY_REMOVE_PERF_WARNINGS,
             KEY_REMOVE_FORCE_UPDATE,
             KEY_BACKGROUND_KEEPALIVE,
+            KEY_REMOVE_IDLE_DISCONNECT,
             KEY_VIDEO_ENHANCE_KEEP,
             KEY_VIDEO_ENHANCE_SHOW
     };
@@ -116,6 +120,7 @@ public final class ModuleInfo {
             KEY_REMOVE_PERF_WARNINGS,
             KEY_REMOVE_FORCE_UPDATE,
             KEY_BACKGROUND_KEEPALIVE,
+            KEY_REMOVE_IDLE_DISCONNECT,
             KEY_VIDEO_ENHANCE_KEEP,
             KEY_VIDEO_ENHANCE_SHOW,
             KEY_ZZZ_QUEUE_CHOICE
@@ -132,6 +137,7 @@ public final class ModuleInfo {
             KEY_REMOVE_PERF_WARNINGS,
             KEY_REMOVE_FORCE_UPDATE,
             KEY_BACKGROUND_KEEPALIVE,
+            KEY_REMOVE_IDLE_DISCONNECT,
             KEY_VIDEO_ENHANCE_KEEP
     };
 
@@ -139,7 +145,7 @@ public final class ModuleInfo {
     private static final String[] NO_FEATURE_KEYS = new String[0];
 
     /**
-     * 全部 10 个功能开关的 key（功能 ID；设置页按作用域用 {@link #scopedFeatureKey} 拼成 scoped key）。
+     * 全部 11 个功能开关的 key（功能 ID；设置页按作用域用 {@link #scopedFeatureKey} 拼成 scoped key）。
      * 顺序 = 旧版设置页展示顺序；同时用于旧全局 key 的迁移/清理，旧的 10 个 key 必须保留。
      */
     public static final String[] ALL_FEATURE_KEYS = {
@@ -149,6 +155,7 @@ public final class ModuleInfo {
             KEY_REMOVE_PERF_WARNINGS,
             KEY_REMOVE_FORCE_UPDATE,
             KEY_BACKGROUND_KEEPALIVE,
+            KEY_REMOVE_IDLE_DISCONNECT,
             KEY_VIDEO_ENHANCE_KEEP,
             KEY_VIDEO_ENHANCE_SHOW,
             KEY_ZZZ_QUEUE_CHOICE,
@@ -160,9 +167,9 @@ public final class ModuleInfo {
 
     /**
      * 某作用域（包名）适用的功能开关 key，顺序 = 设置页展示顺序：
-     * 云·原神 / 云·星穹铁道各 8 个；云·绝区零 9 个（多 zzz_queue_choice）；
-     * 云·终末地 7 个（不含 video_enhance_show）；米游社 1 个。
-     * 5 个作用域合计 33 个 scoped key。
+     * 云·原神 / 云·星穹铁道各 9 个；云·绝区零 10 个（多 zzz_queue_choice）；
+     * 云·终末地 8 个（不含 video_enhance_show）；米游社 1 个。
+     * 5 个作用域合计 37 个 scoped key。
      */
     public static String[] featureKeysForScope(String packageName) {
         if (MIYOUSHE_PACKAGE.equals(packageName)) {
@@ -181,7 +188,7 @@ public final class ModuleInfo {
         return NO_FEATURE_KEYS;
     }
 
-    /** 是否为已知功能开关 key（10 个功能 ID 之一；不含 enabled 等全局键）。 */
+    /** 是否为已知功能开关 key（11 个功能 ID 之一；不含 enabled 等全局键）。 */
     public static boolean isFeatureKey(String featureKey) {
         if (featureKey == null) {
             return false;

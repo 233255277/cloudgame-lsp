@@ -6,12 +6,12 @@
 #   4) manifest meta-data：xposedmodule / xposeddescription / xposedminversion=93 / xposedscope / xposedsharedprefs
 #   5) 编译后的 xposed_scope 资源含 5 个作用域包（4 个云游戏客户端 + 米游社）
 #   6) APK 未打包 Xposed API；只读 Provider（PrefsProvider / authority / exported）；assets/xposed_init 存在；
-#      dex 内含 3 个分组 Hook 类、10 个功能开关 key（功能 ID + 迁移回退）、5 个作用域常量、
+#      dex 内含 3 个分组 Hook 类、11 个功能开关 key（功能 ID + 迁移回退）、5 个作用域常量、
 #      per-scope 配置/判定方法（含 isFeatureForScope）与云·终末地专用功能数组 ENDFIELD_FEATURE_KEYS
 #   7) 文件大小与 sha256
 #
 # 版本号从根工程 gradle.properties 的 modVersionCode / modVersionName 读取（改版本只需改 gradle.properties）。
-# 工具探测顺序：ARM64 静态工具（可用 ARM64_BUILD_TOOLS 指定）→ SDK build-tools → PATH，
+# 工具探测顺序：ARM64 静态工具（默认 ARM64_BUILD_TOOLS 为空，可用环境变量指定）→ SDK build-tools → PATH，
 # 每个候选都用 `version`/`--version`/`-v`/`help` 探针确认真能执行（aarch64 主机上 SDK build-tools 的
 # aapt/aapt2 是 x86_64，直接执行会 exec format error / Syntax error，不能只看 -x 权限）。
 # 可用环境变量覆盖：APKSIGNER=... AAPT=... AAPT2=... bash scripts/verify-apk.sh
@@ -287,11 +287,11 @@ if printf '%s\n' "$ENTRIES" | grep -E '^classes[0-9]*\.dex$' >/dev/null; then
     fi
   done
 
-  # 10 个功能开关 key 必须出现在 dex 中：它们现在作为功能 ID（按作用域拼成 feature@package 存储），
+  # 11 个功能开关 key 必须出现在 dex 中：它们现在作为功能 ID（按作用域拼成 feature@package 存储），
   # 同时保留作旧版全局 key 的迁移回退；防止设置页漏接某个开关或 key 拼写不一致。
   for key in \
     mobile_network_toast instant_launch remove_network_check remove_perf_warnings \
-    remove_force_update background_keepalive video_enhance_keep video_enhance_show \
+    remove_force_update background_keepalive remove_idle_disconnect video_enhance_keep video_enhance_show \
     zzz_queue_choice miyoushe_allow_cloud_links; do
     if unzip -p "$APK" 'classes*.dex' 2>/dev/null | grep -a -F "$key" >/dev/null; then
       ok "dex 中存在功能开关 key $key"
@@ -301,8 +301,8 @@ if printf '%s\n' "$ENTRIES" | grep -E '^classes[0-9]*\.dex$' >/dev/null; then
   done
 
   # 按作用域独立设置（per-scope）：5 个作用域包常量 + 相关配置/判定方法必须编入 dex。
-  # 33 个 scoped key 是运行时用 featureKey + "@" + packageName 拼出的（云·原神 8 / 云·星穹铁道 8 / 云·绝区零 9 /
-  # 云·终末地 7 / 米游社 1），dex 里只有 10 个功能 ID、5 个包名、这些方法名与终末地专用功能数组。
+  # 37 个 scoped key 是运行时用 featureKey + "@" + packageName 拼出的（云·原神 9 / 云·星穹铁道 9 / 云·绝区零 10 /
+  # 云·终末地 8 / 米游社 1），dex 里只有 11 个功能 ID、5 个包名、这些方法名与终末地专用功能数组。
   for scope in "${EXPECTED_SCOPES[@]}"; do
     if unzip -p "$APK" 'classes*.dex' 2>/dev/null | grep -a -F "$scope" >/dev/null; then
       ok "dex 中存在作用域常量 $scope"
@@ -317,11 +317,11 @@ if printf '%s\n' "$ENTRIES" | grep -E '^classes[0-9]*\.dex$' >/dev/null; then
       bad "dex 中缺少 per-scope 配置/判定方法 $methodName（ModuleInfo / ModulePrefs / HookUtil 是否漏接）"
     fi
   done
-  # 云·终末地专用功能数组（7 项，不含 video_enhance_show）：防止 8/8/9/7/1 的适用范围被改回 8/8/9/8/1。
+  # 云·终末地专用功能数组（8 项，不含 video_enhance_show）：防止 9/9/10/8/1 的适用范围被改回 9/9/10/9/1。
   if unzip -p "$APK" 'classes*.dex' 2>/dev/null | grep -a -F "ENDFIELD_FEATURE_KEYS" >/dev/null; then
-    ok "dex 中存在云·终末地专用功能数组 ENDFIELD_FEATURE_KEYS（7 项，不含 video_enhance_show）"
+    ok "dex 中存在云·终末地专用功能数组 ENDFIELD_FEATURE_KEYS（8 项，不含 video_enhance_show）"
   else
-    bad "dex 中缺少 ENDFIELD_FEATURE_KEYS（云·终末地 7 项适用范围是否漏接）"
+    bad "dex 中缺少 ENDFIELD_FEATURE_KEYS（云·终末地 8 项适用范围是否漏接）"
   fi
 else
   bad "APK 内没有 classes*.dex"

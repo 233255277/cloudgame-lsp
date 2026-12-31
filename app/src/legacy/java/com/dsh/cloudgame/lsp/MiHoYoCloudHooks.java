@@ -37,7 +37,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  * {@code com.mihoyo.*}（AndroidManifest 与 ARouter 字符串均可证明）；因此本文件同时尝试
  * {@code com.mihoyo.*} 与 {@code com.p043mihoyo.*} 两种候选类名。
  *
- * 已确认的 ys 7.3.0 证据见 内部研究记录（未随仓库分发）。
+ * 已确认的 ys 7.3.0 证据见内部研究记录（未随仓库分发）。
  */
 final class MiHoYoCloudHooks {
 
@@ -74,17 +74,17 @@ final class MiHoYoCloudHooks {
 
         ModulePrefs.Snapshot prefs = TargetPrefs.load();
         if (prefs.isEmpty()) {
-            ModuleLog.i("[云游戏] 未读到已保存配置，使用默认值（全部开启）");
+            ModuleLog.i("[云游戏] 未读到已保存配置，使用默认值（全部关闭）");
         }
         ModuleLog.i("[云游戏] 安装业务 Hook: package=" + packageName
                 + ", process=" + lpParam.processName
                 + ", master=" + prefs.isEnabled()
-                + ", mobileNetworkToast=" + prefs.getBoolean(ModuleInfo.KEY_MOBILE_NETWORK_TOAST, true)
-                + ", instantLaunch=" + prefs.getBoolean(ModuleInfo.KEY_INSTANT_LAUNCH, true)
-                + ", removeNetworkCheck=" + prefs.getBoolean(ModuleInfo.KEY_REMOVE_NETWORK_CHECK, true)
-                + ", removePerfWarnings=" + prefs.getBoolean(ModuleInfo.KEY_REMOVE_PERF_WARNINGS, true)
-                + ", videoEnhanceKeep=" + prefs.getBoolean(ModuleInfo.KEY_VIDEO_ENHANCE_KEEP, true)
-                + ", videoEnhanceShow=" + prefs.getBoolean(ModuleInfo.KEY_VIDEO_ENHANCE_SHOW, true));
+                + ", mobileNetworkToast=" + prefs.getBoolean(ModuleInfo.KEY_MOBILE_NETWORK_TOAST, false)
+                + ", instantLaunch=" + prefs.getBoolean(ModuleInfo.KEY_INSTANT_LAUNCH, false)
+                + ", removeNetworkCheck=" + prefs.getBoolean(ModuleInfo.KEY_REMOVE_NETWORK_CHECK, false)
+                + ", removePerfWarnings=" + prefs.getBoolean(ModuleInfo.KEY_REMOVE_PERF_WARNINGS, false)
+                + ", videoEnhanceKeep=" + prefs.getBoolean(ModuleInfo.KEY_VIDEO_ENHANCE_KEEP, false)
+                + ", videoEnhanceShow=" + prefs.getBoolean(ModuleInfo.KEY_VIDEO_ENHANCE_SHOW, false));
 
         // 开关 1/3/4 由专项子模块 MiHoYoPromptHooks 负责（若已合入）；未合入时用本类内的兜底实现。
         final boolean promptHooksPresent = externalClassPresent(lpParam,
@@ -129,6 +129,12 @@ final class MiHoYoCloudHooks {
                 installExternalHooks(lpParam);
             }
         });
+        HookUtil.safeRun("移除 5 分钟无操作断开", new Runnable() {
+            @Override
+            public void run() {
+                IdleDisconnectHooks.install(lpParam.classLoader, lpParam.packageName);
+            }
+        });
 
         ModuleLog.i("[云游戏] 业务 Hook 安装流程结束: " + packageName);
     }
@@ -138,7 +144,7 @@ final class MiHoYoCloudHooks {
     // =========================================================================
 
     /**
-     * 证据（ys 7.3.0，见 内部研究记录（未随仓库分发））：
+     * 证据（ys 7.3.0，见 FINDINGS-mihoyo.md）：
      *  - com.mihoyo.cloudgame.main.startup.task.CheckNetworkTypeTask.a(Context, LaunchInfo)：
      *    非 WiFi 且 !skipCheckNetworkType 时弹 CheckNetworkTypeDialog（确认=继续，取消=返回主界面并报
      *    LauncherError.NOT_ALLOW_USE_MOBILE）；确认回调会 setSkipCheckNetworkType(true) 后继续。

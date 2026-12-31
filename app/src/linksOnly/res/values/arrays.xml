@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="xposed_scope">
+        <item>com.mihoyo.hyperion</item>
+    </string-array>
+    <string name="app_desc">米游社链接修复测试版：仅防止云游戏入口重复打开，不接管登录。</string>
+    <string name="settings_pick_title">米游社链接修复测试版</string>
+    <string name="settings_master_desc">仅作用于米游社。原有云游戏设置保留，在此版本中不生效。</string>
+    <string name="settings_usage_text">本测试版只处理米游社链接。开启总开关与米游社防重复打开后，重开米游社。网页、外部浏览器和登录授权由米游社处理；返回后可再次点击。其他应用的设置保留，测试期间不生效。</string>
+</resources>

@@ -133,7 +133,7 @@ final class TargetPrefs {
                 if (!sWarnedNotReadable) {
                     sWarnedNotReadable = true;
                     ModuleLog.w("模块配置暂不可读（prefs 文件尚未创建或 New XSharedPreferences 未生效），"
-                            + "当前按默认值（全部开启）；请打开一次「云游戏优化模块」设置页创建配置");
+                            + "当前按默认值（全部关闭）；请打开一次「云游戏优化模块」设置页创建配置");
                 }
                 return ModulePrefs.Snapshot.EMPTY;
             }

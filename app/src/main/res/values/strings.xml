@@ -4,7 +4,7 @@
     <!-- 2026-12-27：应用名由「云游戏 LSP 增强」改为「云游戏优化模块」（“LSP” 可能成为屏蔽词）；包名/工程名/prefs 不变 -->
     <string name="app_name">云游戏优化模块</string>
     <!-- xposeddescription（模块简介；不在应用描述里出现 LSP/LSPosed 字样） -->
-    <string name="app_desc">云游戏优化模块：云游戏客户端（云·原神 / 云·星穹铁道 / 云·绝区零 / 云·终末地）移除移动网络提示、极速启动、移除网络检测 / 性能提示 / 强制更新、后台保活并 5 分钟无操作断开、画质增强保持与显示；云·绝区零恢复排队通道选择；米游社内允许打开官方云游戏链接。每个应用独立设置开关，本机自用，不收集账号凭据。</string>
+    <string name="app_desc">云游戏优化模块：云游戏客户端（云·原神 / 云·星穹铁道 / 云·绝区零 / 云·终末地）移除移动网络提示、极速启动、移除网络检测 / 性能提示 / 强制更新、后台保活并 5 分钟无操作断开、移除 5 分钟无操作自动断开、画质增强保持与显示；云·绝区零恢复排队通道选择；米游社内防止云游戏链接重复打开。每个应用独立设置开关，本机自用，不收集账号凭据。</string>
 
     <!-- 设置页首页：选择对应的应用（标题居中；下面 5 行：图标 + 应用名 + 右箭头，行间分隔线） -->
     <string name="settings_pick_title">选择对应的应用</string>
@@ -58,6 +58,10 @@
     <string name="settings_feature_background_keepalive_title">后台保活并 5 分钟无操作断开</string>
     <string name="settings_feature_background_keepalive_desc">切后台保持连接，5 分钟无操作后走正常退出。</string>
 
+    <!-- 6b) remove_idle_disconnect（标题旁带「实验性」标签） -->
+    <string name="settings_feature_remove_idle_disconnect_title">移除 5 分钟无操作断开</string>
+    <string name="settings_feature_remove_idle_disconnect_desc">拦截长时间未操作后的自动断开，保持云游戏连接。</string>
+
     <!-- 7) video_enhance_keep（标题旁带「实验性」标签） -->
     <string name="settings_feature_video_enhance_keep_title">卡顿时保持画质增强</string>
     <string name="settings_feature_video_enhance_keep_desc">卡顿时不自动关闭画质增强。</string>
@@ -71,12 +75,12 @@
     <string name="settings_feature_zzz_queue_choice_desc">开通畅玩卡后仍显示并可选移动端画质 / 其它排队通道。</string>
 
     <!-- 10) miyoushe_allow_cloud_links（仅米游社） -->
-    <string name="settings_feature_miyoushe_allow_cloud_links_title">允许米游社打开云游戏链接</string>
-    <string name="settings_feature_miyoushe_allow_cloud_links_desc">修改米游社内置 WebView 的 UA 信息。</string>
+    <string name="settings_feature_miyoushe_allow_cloud_links_title">防止云游戏链接重复打开</string>
+    <string name="settings_feature_miyoushe_allow_cloud_links_desc">同一次跳转只处理一次。登录、外部浏览器和返回由米游社处理，不自动同步账号。</string>
 
     <!-- 首页：使用说明 -->
     <string name="settings_usage_title">使用说明</string>
-    <string name="settings_usage_text">1. 安装本 APK 后，在 LSPosed 中启用「云游戏优化模块」，作用域勾选云·原神、云·星穹铁道、云·绝区零、云·终末地、米游社（推荐 5 个全选；也可只勾选需要的应用）。\n2. 打开一次本 App：首次打开会立即写入 enabled 与 33 个作用域开关的默认值（均为关闭）并落盘，之后 Hook 才能读到已保存值（不打开则按默认全部关闭处理）。\n3. 默认全部关闭：总开关与全部功能开关初始均为关；先在首页开启「启用模块（总开关）」，再进入应用页按需开启功能。每个应用的开关单独保存、互不影响，修改即时写入。\n4. 强行停止已勾选的应用后重新打开（不需要重启手机）；修改开关后重新进入对应应用 / 页面生效。\n5. 总开关在首页；关闭时各应用开关置灰并保留保存值，目标应用恢复原生行为。\n6. 本模块不读取、不保存任何账号、密码、验证码或登录凭据，也不申请网络权限。</string>
+    <string name="settings_usage_text">1. 安装本 APK 后，在 LSPosed 中启用「云游戏优化模块」，作用域勾选云·原神、云·星穹铁道、云·绝区零、云·终末地、米游社（推荐 5 个全选；也可只勾选需要的应用）。\n2. 打开一次本 App：首次打开会立即写入 enabled 与 37 个作用域开关的默认值（均为关闭）并落盘，之后 Hook 才能读到已保存值（不打开则按默认全部关闭处理）。\n3. 默认全部关闭：总开关与全部功能开关初始均为关；先在首页开启「启用模块（总开关）」，再进入应用页按需开启功能。每个应用的开关单独保存、互不影响，修改即时写入。\n4. 强行停止已勾选的应用后重新打开（不需要重启手机）；修改开关后重新进入对应应用 / 页面生效。\n5. 总开关在首页；关闭时各应用开关置灰并保留保存值，目标应用恢复原生行为。\n6. 本模块不收集、不上传、不保存账号、密码或验证码，也不申请网络权限；米游社内的登录、外部浏览器跳转与返回由米游社处理，模块不接管登录，也不存储任何凭据。</string>
 
     <!-- 首页：「配置读取说明」卡片已按用户要求移除（技术细节保留在 README） -->
 
